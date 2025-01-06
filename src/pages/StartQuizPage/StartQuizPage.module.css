@@ -1,0 +1,97 @@
+.btn {
+    background: none;
+    border: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    top: 11px;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.7;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.icon {
+    color: var(--color-text-light);
+}
+
+.questions {
+    position: relative;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 32px;
+}
+
+.quizImage {
+    width: 90px;
+    height: 60px;
+    margin-bottom: 16px;
+}
+
+.h1 {
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.14;
+}
+
+.answer {
+    border: 4px solid #125365;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: left;
+	margin-bottom: 16px;
+}
+
+.answer span {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.number {
+    font-weight: 700;
+	margin-right: 16px;
+}
+
+.option {
+	font-weight: 500;
+}
+
+.submit {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.questionPos {
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 1.2;
+}
+
+.questionList {
+	margin-bottom: 32px;
+}
+
+.questionList li:last-child .answer {
+	margin-bottom: 0;
+}
+
+input[type="radio"]:checked + .answer {
+	border: 4px solid #71a827;
+	background: #cbe3aa;
+	color: #3c5916;
+}

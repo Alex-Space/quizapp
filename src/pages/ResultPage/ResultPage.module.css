@@ -1,0 +1,33 @@
+.illustration {
+    margin-bottom: 32px;
+}
+
+.h1 {
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.22;
+	margin-bottom: 16px;
+}
+
+.desc {
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.14;
+	margin-bottom: 32px;
+}
+
+.desc span {
+	font-weight: 700;
+}
+
+.correct {
+	color: #2a8f55;
+}
+
+.incorrect {
+	color: #df4c25;
+}
+
+.resultBtnOuter {
+	margin-bottom: 20px;
+}

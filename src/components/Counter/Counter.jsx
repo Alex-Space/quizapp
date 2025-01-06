@@ -1,0 +1,46 @@
+import { useState } from 'react';
+import classes from './Counter.module.css';
+
+export default function Counter({questionNumber}) {
+	const [value, setValue] = useState(questionNumber);
+
+	const handleDecrease = () => {
+		setValue((prevValue) => (prevValue > 1 ? prevValue - 1 : 1));
+	};
+
+	const handleIncrease = () => {
+		setValue((prevValue) => prevValue + 1);
+	};
+
+	const handleChange = (e) => {
+		const newValue = parseInt(e.target.value, 10);
+		if (!isNaN(newValue)) {
+			if (newValue < 1) {
+				setValue(1);
+			} else {
+				setValue(newValue);
+			}
+		} else {
+			setValue(1);
+		}
+	};
+
+	return (
+		<section className={classes.counter}>
+			<h2 className={classes.h2}>Выбери количество вопросов:</h2>
+			<div className={classes.inner}>
+				<button type="button" className={classes.btn} onClick={handleDecrease}>
+					<svg className={classes.icon} width="60" height="60" viewBox="0 0 60 60">
+						<use href="#icon-minus" />
+					</svg>
+				</button>
+				<input type="number" name="questions-number" className={classes.questionNumber} value={value} id="questions-number" onChange={handleChange} />
+				<button type="button" className={classes.btn} onClick={handleIncrease}>
+					<svg className={classes.icon} width="60" height="60" viewBox="0 0 60 60">
+						<use href="#icon-plus" />
+					</svg>
+				</button>
+			</div>
+		</section>
+	);
+}

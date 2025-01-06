@@ -1,0 +1,53 @@
+.btnOuter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 10px;
+    line-height: 1.2;
+	position: relative;
+}
+
+.btn {
+    background: var(--color-button-active);
+    border-radius: 10px;
+    padding: 24px;
+    width: 270px;
+    height: 72px;
+    border: none;
+    color: var(--color-text-light);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+	transition: opacity 0.2s;
+}
+
+.btn:hover:not(.disabled) {
+	opacity: 0.8;
+}
+
+.btn:active:not(.disabled),
+.pressed {
+    opacity: 0.8;
+    transform: scale(0.98);
+}
+
+.accent {
+    font-weight: 700;
+}
+
+.disabled {
+    background: var(--color-button-disabled);
+    cursor: not-allowed;
+}
+
+.keyHelper {
+	position: absolute;
+	bottom: -20px;
+}
+
+.result .btnOuter {
+	margin-bottom: 20px;
+}
