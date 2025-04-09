@@ -1,47 +1,38 @@
-import { useEffect, useRef, useState } from 'react';
 import classes from './Button.module.css';
-import classNames from 'classnames';
+import { useKeyPress } from '@hooks/useKeyPress';
 
 export default function Button({ btnText, isDisabled = false }) {
-    const [isPressed, setIsPressed] = useState(false);
-    const buttonRef = useRef(null);
+    const handleClick = () => {
+        if (isDisabled) return;
+        console.log('btn clicked');
 
-    useEffect(() => {
-        const handleKeyDown = event => {
-            if (event.key === 'Enter' && !isDisabled) {
-                setIsPressed(true);
-                buttonRef.current.click();
-                setTimeout(() => setIsPressed(false), 100);
-            }
-        };
+        const buttonElement = document.querySelector(`.${classes.btn}`);
+        buttonElement.classList.add(classes.active);
+        setTimeout(() => {
+            buttonElement.classList.remove(classes.active);
+        }, 150);
+    };
 
-        document.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.removeEventListener('keydown', handleKeyDown);
-        };
-	}, [isDisabled]);
-	
-	const btnClass = classNames({
-		[classes.btn]: true,
-		[classes.pressed]: isPressed,
-		[classes.disabled]: isDisabled,
-	});
+    useKeyPress('Enter', () => {
+        if (!isDisabled) {
+            handleClick();
+        }
+    });
 
     return (
-        <section className={classes.btnOuter}>
+        <div className={classes.btnOuter}>
             <button
                 type="button"
-                className={btnClass}
-                ref={buttonRef}
-				onClick={() => console.log('btn clicked')}
-				disabled={isDisabled}
+                className={classes.btn}
+                onClick={handleClick}
+                disabled={isDisabled}
+                onKeyDown={e => e.key === 'Enter' && e.preventDefault()}
             >
                 {btnText}
             </button>
             <span className={classes.keyHelper}>
                 или нажми <strong className={classes.accent}>Enter ↵</strong>
             </span>
-        </section>
+        </div>
     );
 }

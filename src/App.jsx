@@ -1,21 +1,24 @@
-import QuestionsPage from './pages/StartQuizPage/StartQuizPage';
-import WelcomePage from './pages/WelcomePage/WelcomePage';
-import ResultPage from './pages/ResultPage/ResultPage';
+import Footer from '@components/Footer/Footer';
+import Logo from '@components/Logo/Logo';
+import ResultPage from '@pages/ResultPage/ResultPage';
+import QuestionsPage from '@pages/StartQuizPage/StartQuizPage';
+import WelcomePage from '@pages/WelcomePage/WelcomePage';
 
 function App() {
-	
-	function getPage(page) {
-		if (page === 'Welcome') {
-            return <WelcomePage />;
-        } else if (page === 'StartQuiz') {
-            return <QuestionsPage />;
-        } else if (page === 'Result') {
-            return <ResultPage />;
-        }
-	}
+    let currentPage = 'Result';
+
+    const pages = {
+        Welcome: <WelcomePage />,
+        StartQuiz: <QuestionsPage />,
+        Result: <ResultPage />,
+    };
 
     return (
-		getPage('StartQuiz')
+        <>
+            <Logo />
+            {pages[currentPage]}
+            <Footer />
+        </>
     );
 }
 

@@ -1,16 +1,13 @@
-import illustration from '../../assets/images/Illustration1.png';
-import Card from '../../components/Card/Card';
-import Footer from '../../components/Footer/Footer';
-import Logo from '../../components/Logo/Logo';
-import Button from '../../components/Button/Button';
-import Counter from '../../components/Counter/Counter';
+import illustration from '@assets/images/Illustration1.webp';
+import Button from '@components/Button/Button';
+import Card from '@components/Card/Card';
+import Counter from '@components/Counter/Counter';
 import classes from './WelcomePage.module.css';
 
 export default function WelcomePage() {
     return (
         <>
             <main className={classes.welcome}>
-                <Logo />
                 <img src={illustration} alt="illustration" className={classes.illustration} />
                 <Card>
                     <header className={classes.header}>
@@ -21,7 +18,6 @@ export default function WelcomePage() {
                     <Button btnText="Начать" />
                 </Card>
             </main>
-            <Footer />
         </>
     );
 }

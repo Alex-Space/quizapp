@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import flag from '../../assets/images/flag.png';
-import Button from '../../components/Button/Button';
-import Card from '../../components/Card/Card';
-import Footer from '../../components/Footer/Footer';
-import Logo from '../../components/Logo/Logo';
+import flag from '@assets/images/flag.webp';
+import Button from '@components/Button/Button';
+import Card from '@components/Card/Card';
 import classes from './StartQuizPage.module.css';
+import Icon from '@components/Icon/Icon';
 
 export default function StartQuizPage() {
     const [selectedOption, setSelectedOption] = useState(null);
@@ -45,49 +44,52 @@ export default function StartQuizPage() {
     return (
         <>
             <main className={classes.questions}>
-                <Logo />
                 <button className={classes.btn}>
-                    <svg className={classes.icon} width="40" height="40" viewBox="0 0 40 40">
-                        <use href="#icon-close" />
-                    </svg>
+                    <Icon
+                        iconClass={classes.icon}
+                        iconId="icon-close"
+                        width="40"
+                        height="40"
+                        viewBox="0 0 40 40"
+                        title="close"
+                    />
                 </button>
                 <Card>
                     <header className={classes.header}>
-                        <img src={flag} alt="quiz-image" width={90} height={60} className={classes.quizImage} />
-                        <h1 className={classes.h1}>{questionsList.question}</h1>
+                        <figure>
+                            <img src={flag} alt="quiz-image" width={90} height={60} className={classes.quizImage} />
+                            <figcaption className={classes.desc}>{questionsList.question}</figcaption>
+                        </figure>
                     </header>
                     <form action="">
                         <ul className={classes.questionList}>
-                            {questionsList.options.map((option, index) => {
-                                return (
-                                    <li key={option}>
-                                        <label>
-                                            <input
-                                                type="radio"
-                                                name="question-option"
-                                                value={option}
-                                                className="visually-hidden"
-                                                onChange={handleOptionChange}
-                                            />
-                                            <div className={classes.answer}>
-                                                <span className={classes.number}>{index + 1}</span>
-                                                <span className={classes.option}>{option}</span>
-                                            </div>
-                                        </label>
-                                    </li>
-                                );
-                            })}
+                            {questionsList.options.map((option, index) => (
+                                <li key={option}>
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="question-option"
+                                            value={option}
+                                            className="visually-hidden"
+                                            onChange={handleOptionChange}
+                                        />
+                                        <div className={classes.answer}>
+                                            <span className={classes.number}>{index + 1}</span>
+                                            <span className={classes.option}>{option}</span>
+                                        </div>
+                                    </label>
+                                </li>
+                            ))}
                         </ul>
                     </form>
-                    <section className={classes.submit}>
+                    <div className={classes.submit}>
                         <div>
                             <Button btnText="Ответить" isDisabled={!selectedOption} />
                         </div>
                         <div className={classes.questionPos}>1 / 18</div>
-                    </section>
+                    </div>
                 </Card>
             </main>
-            <Footer />
         </>
     );
 }

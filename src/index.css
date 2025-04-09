@@ -138,6 +138,11 @@ html {
 
 body {
     line-height: 1;
+    letter-spacing: 0.6px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.8px;
 }
 
 ol,
@@ -191,7 +196,7 @@ body {
     margin: 0;
     display: flex;
     place-items: center;
-    background: url('./assets/images/bg.jpg') center/cover no-repeat;
+    background: linear-gradient(45deg, #165364 0 41.25%, #FD7045 41.25% 54%, #FD9B4E 54% 81.6%, #FEC954 81.6% 100%);
     background-attachment: fixed;
 }
 
@@ -221,6 +226,19 @@ main,
 #root > footer {
     width: 590px;
 }
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    border: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    clip-path: inset(100%) !important;
+    clip: react(0 0 0 0) !important;
+    overflow: hidden !important;
+  }
 
 @media (max-width: 1280px) {
     body {

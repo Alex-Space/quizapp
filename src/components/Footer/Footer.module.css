@@ -3,12 +3,13 @@
 	line-height: 1.14;
 	color: var(--color-text-light);
 	margin-top: 16px;
+	letter-spacing: 0.3px;
 }
 
 .link {
 	color: var(--color-text-light);
 	transition: all var(--transition-duration);
-	text-underline-offset: 2px;
+	text-underline-offset: 3px;
 }
 
 .link:hover {

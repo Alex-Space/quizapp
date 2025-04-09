@@ -11,4 +11,24 @@ export default defineConfig({
             symbolId: 'icon-[name]',
         }),
     ],
+    css: {
+        modules: {
+            localsConvention: 'camelCase',
+        },
+        devSourcemap: true,
+    },
+    resolve: {
+        alias: {
+            '@': '/src',
+            '@assets': '/src/assets',
+            '@components': '/src/components',
+            '@contexts': '/src/contexts',
+            '@hooks': '/src/hooks',
+            '@mocks': '/src/mocks',
+            '@pages': '/src/pages',
+            '@utils': '/src/utils',
+        }
+    },
+    
 });
+
