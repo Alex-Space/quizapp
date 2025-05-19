@@ -1,0 +1,20 @@
+.answerList {
+    margin-bottom: 32px;
+}
+
+.answerList li:last-child .answer {
+    margin-bottom: 0;
+}
+
+.submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.questionPos {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+}

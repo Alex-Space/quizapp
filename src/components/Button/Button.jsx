@@ -1,10 +1,11 @@
-import classes from './Button.module.css';
 import { useKeyPress } from '@hooks/useKeyPress';
+import classes from './Button.module.css';
 
-export default function Button({ btnText, isDisabled = false }) {
+export default function Button({ btnText, isDisabled = false, onClick }) {
     const handleClick = () => {
         if (isDisabled) return;
-        console.log('btn clicked');
+
+        onClick();
 
         const buttonElement = document.querySelector(`.${classes.btn}`);
         buttonElement.classList.add(classes.active);

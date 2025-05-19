@@ -1,16 +1,30 @@
-import { useState } from 'react';
+import * as QuizData from '@assets/data/quiz_questions.json';
 import Icon from '@components/Icon/Icon';
+import { useKeyPress } from '@hooks/useKeyPress';
+import { useState, useEffect, useContext } from 'react';
+import { QuizContext } from '@contexts/QuizContext';
 import classes from './Counter.module.css';
 
-export default function Counter({ questionNumber }) {
+export default function Counter({ questionNumber, isQuizStarted }) {
+    const { dispatch } = useContext(QuizContext);
     const [value, setValue] = useState(questionNumber);
+    const questions = QuizData.questions;
+
+    useEffect(() => {
+        dispatch({
+            type: 'SET_QUESTIONS_COUNT',
+            payload: value,
+        });
+    }, [value, dispatch]);
 
     const handleDecrease = () => {
-        setValue(prevValue => (prevValue > 1 ? prevValue - 1 : 1));
+        const newValue = value > 1 ? value - 1 : 1;
+        setValue(newValue);
     };
 
     const handleIncrease = () => {
-        setValue(prevValue => prevValue + 1);
+        const newValue = value < questions.length ? value + 1 : value;
+        setValue(newValue);
     };
 
     const handleChange = e => {
@@ -18,6 +32,8 @@ export default function Counter({ questionNumber }) {
         if (!isNaN(newValue)) {
             if (newValue < 1) {
                 setValue(1);
+            } else if (newValue > questions.length) {
+                setValue(questions.length);
             } else {
                 setValue(newValue);
             }
@@ -26,13 +42,21 @@ export default function Counter({ questionNumber }) {
         }
     };
 
+    useKeyPress('-', handleDecrease);
+    useKeyPress('+', handleIncrease);
+
     return (
         <div className={classes.counter}>
             <label className={classes.label} htmlFor="questions-number">
                 Выбери количество вопросов:
             </label>
             <div className={classes.inner}>
-                <button type="button" className={classes.btn} onClick={handleDecrease}>
+                <button
+                    type="button"
+                    className={`${classes.btn}`}
+                    onClick={handleDecrease}
+                    disabled={value <= 1 || isQuizStarted}
+                >
                     <Icon
                         iconClass={classes.icon}
                         iconId="icon-minus"
@@ -49,8 +73,14 @@ export default function Counter({ questionNumber }) {
                     value={value}
                     id="questions-number"
                     onChange={handleChange}
+                    disabled={isQuizStarted}
                 />
-                <button type="button" className={classes.btn} onClick={handleIncrease}>
+                <button
+                    type="button"
+                    className={`${classes.btn}`}
+                    onClick={handleIncrease}
+                    disabled={value >= questions.length || isQuizStarted}
+                >
                     <Icon
                         iconClass={classes.icon}
                         iconId="icon-plus"

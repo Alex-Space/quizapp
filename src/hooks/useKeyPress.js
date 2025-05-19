@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 export const useKeyPress = (targetKey, callback) => {
     useEffect(() => {
-        const handleKeyDown = (e) => {
+        const handleKeyDown = e => {
             if (e.key === targetKey) {
                 callback();
             }

@@ -1,24 +1,26 @@
 import Footer from '@components/Footer/Footer';
 import Logo from '@components/Logo/Logo';
+import { initialState, QuizContext, quizReducer } from '@contexts/QuizContext';
+import QuestionPage from '@pages/QuestionPage/QuestionPage';
 import ResultPage from '@pages/ResultPage/ResultPage';
-import QuestionsPage from '@pages/StartQuizPage/StartQuizPage';
-import WelcomePage from '@pages/WelcomePage/WelcomePage';
+import StartQuizPage from '@pages/StartQuizPage/StartQuizPage';
+import { useReducer } from 'react';
 
 function App() {
-    let currentPage = 'Result';
+    const [quizState, dispatch] = useReducer(quizReducer, initialState);
 
     const pages = {
-        Welcome: <WelcomePage />,
-        StartQuiz: <QuestionsPage />,
+        StartQuiz: <StartQuizPage />,
+        Question: <QuestionPage />,
         Result: <ResultPage />,
     };
 
     return (
-        <>
+        <QuizContext.Provider value={{ quizState, dispatch }}>
             <Logo />
-            {pages[currentPage]}
+            {pages[quizState.currentPage]}
             <Footer />
-        </>
+        </QuizContext.Provider>
     );
 }
 

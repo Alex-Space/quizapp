@@ -19,16 +19,17 @@
 	padding: 0;
 }
 
-.btn:active {
-	transform: scale(0.98);
-}
-
 .icon {
     width: 60px;
     height: 60px;
     display: block;
     color: var(--color-text-dark);
+    transition: color 0.2s;
 }
+
+.icon:hover {
+    color: #FF9C46;
+} 
 
 .questionNumber {
     font-family: inherit;
@@ -57,4 +58,22 @@
 	justify-content: center;
 	align-items: center;
 	gap: 16px;
+}
+
+.btn:disabled {
+    pointer-events: none;
+}
+
+.btn:disabled svg {
+    color: #81A1A9;
+}
+
+.questionNumber {
+    transition: all 0.2s;
+}
+
+.questionNumber:focus {
+    border-color: #FF9C46;
+    color: #FF9C46;
+    outline: none;
 }

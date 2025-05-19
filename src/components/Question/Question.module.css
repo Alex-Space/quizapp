@@ -1,0 +1,19 @@
+.header {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.quizImage {
+    min-width: 90px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.desc {
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.14;
+    letter-spacing: 0.8px;
+}
