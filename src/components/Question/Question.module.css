@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     text-align: left;
-    margin-bottom: 30px;
+    margin-bottom: 31px;
 }
 
 .quizImage {
@@ -15,5 +15,5 @@
     font-weight: 500;
     font-size: 28px;
     line-height: 1.14;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.76px;
 }

@@ -1,36 +1,36 @@
+import illustration_alt from '@assets/images/Illustration2.png';
 import illustration from '@assets/images/Illustration2.webp';
 import Button from '@components/Button/Button';
 import Card from '@components/Card/Card';
-import classes from './ResultPage.module.css';
+import { QuizContext, resetQuiz } from '@contexts/QuizContext';
+import { mistakeWord, questionWord } from '@utils/constants';
 import { useContext } from 'react';
-import { QuizContext } from '@contexts/QuizContext';
-import { setCurrentPage, resetQuiz } from '@contexts/QuizContext';
-import { pluralize } from '@utils/pluralize';
+import classes from './ResultPage.module.css';
 
 export default function ResultPage() {
     const { quizState, dispatch } = useContext(QuizContext);
     const rightAnswers = quizState.score;
     const wrongAnswers = quizState.questionCount - rightAnswers;
 
-    const questionWord = pluralize(rightAnswers, ['вопрос', 'вопроса', 'вопросов']);
-    const mistakeWord = pluralize(wrongAnswers, ['ошибку', 'ошибки', 'ошибок']);
-
     function handleButtonClick() {
         dispatch(resetQuiz());
-        dispatch(setCurrentPage('StartQuiz'));
     }
 
     return (
         <>
             <main className={classes.result}>
                 <Card>
-                    <img
-                        src={illustration}
-                        alt="illustration"
-                        className={classes.illustration}
-                        width={196}
-                        height={196}
-                    />
+                    <picture>
+                        <source srcSet={illustration} type="image/webp" />
+                        <img
+                            src={illustration_alt}
+                            alt="illustration"
+                            className={classes.illustration}
+                            width={196}
+                            height={196}
+                        />
+                    </picture>
+
                     <header className={classes.header}>
                         <h1 className={classes.h1}>Результат</h1>
                         {wrongAnswers === 0 && (
@@ -42,8 +42,8 @@ export default function ResultPage() {
                         {wrongAnswers > 0 && rightAnswers > 0 && (
                             <div className={classes.desc}>
                                 Ты ответил правильно <br /> на <span className={classes.correct}>{rightAnswers}</span>{' '}
-                                {questionWord} и сделал <span className={classes.incorrect}>{wrongAnswers}</span>{' '}
-                                {mistakeWord}.
+                                {questionWord(rightAnswers)} и сделал{' '}
+                                <span className={classes.incorrect}>{wrongAnswers}</span> {mistakeWord(wrongAnswers)}.
                             </div>
                         )}
                         {rightAnswers === 0 && (

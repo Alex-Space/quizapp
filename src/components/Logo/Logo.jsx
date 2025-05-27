@@ -5,7 +5,7 @@ export default function Logo() {
     return (
         <header className={classes.logoContainer}>
             <a href="#" className="logo">
-                <img src={logo} alt="app-logo" />
+                <img src={logo} alt="app-logo" width="179" height="48" />
             </a>
         </header>
     );

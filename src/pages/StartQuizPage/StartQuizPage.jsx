@@ -1,11 +1,12 @@
 import QuizData from '@assets/data/quiz_questions.json';
+import illustration_alt from '@assets/images/Illustration1.png';
 import illustration from '@assets/images/Illustration1.webp';
 import Button from '@components/Button/Button';
 import Card from '@components/Card/Card';
 import Counter from '@components/Counter/Counter';
 import { QuizContext } from '@contexts/QuizContext';
-import { useContext, useState } from 'react';
 import { generateRandomQuestions, setCurrentPage } from '@contexts/QuizContext/actions';
+import { useContext, useState } from 'react';
 import classes from './StartQuizPage.module.css';
 
 export default function StartQuizPage() {
@@ -21,7 +22,16 @@ export default function StartQuizPage() {
     return (
         <>
             <main className={classes.welcome}>
-                <img src={illustration} alt="illustration" className={classes.illustration} />
+                <picture>
+                    <source srcSet={illustration} type="image/webp" />
+                    <img
+                        src={illustration_alt}
+                        alt="illustration"
+                        className={classes.illustration}
+                        width={135}
+                        height={146}
+                    />
+                </picture>
                 <Card>
                     <header className={classes.header}>
                         <h1 className={classes.h1}>Добро пожаловать </h1>

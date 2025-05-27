@@ -2,7 +2,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 9px;
+    font-size: 10px;
     line-height: 1.2;
 	position: relative;
 }
@@ -48,7 +48,8 @@
 
 .keyHelper {
 	position: absolute;
-	bottom: -20px;
+	bottom: -19px;
+    letter-spacing: 0.2px;
 }
 
 .result .btnOuter {
