@@ -41,3 +41,22 @@ export const generateRandomQuestions = (allQuestions, allCountries, count) => {
         payload: questionsWithOptions,
     };
 };
+
+export const setUserRightAnswer = userRightAnswers => {
+    return {
+        type: 'ADD_RIGHT_ANSWER',
+        payload: userRightAnswers,
+    };
+};
+
+export const regenerateOptions = (allQuestions, allCountries, userRightAnswers) => {
+    const questionsWithOptions = allQuestions.map(question => ({
+        ...question,
+        options: generateOptions(question.correctAnswer, allCountries, 4, userRightAnswers),
+    }));
+
+    return {
+        type: 'REGENERATE_OPTIONS',
+        payload: questionsWithOptions,
+    };
+};

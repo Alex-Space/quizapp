@@ -5,6 +5,7 @@ export const initialState = {
     currentQuestionIndex: 1,
     selectedQuestions: [],
     usedQuestionIndices: [],
+    usedRightAnswerIndices: [],
     score: 0,
 };
 
@@ -22,6 +23,16 @@ export function quizReducer(state, action) {
                 selectedQuestions: action.payload,
                 currentQuestionIndex: 0,
                 usedQuestionIndices: [],
+            };
+        case 'REGENERATE_OPTIONS':
+            return {
+                ...state,
+                selectedQuestions: action.payload,
+            };
+        case 'ADD_RIGHT_ANSWER':
+            return {
+                ...state,
+                usedRightAnswerIndices: [...state.usedRightAnswerIndices, action.payload],
             };
         case 'NEXT_QUESTION':
             if (state.selectedQuestions.length === 0) {

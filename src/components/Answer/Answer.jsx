@@ -1,17 +1,20 @@
+import QuizData from '@assets/data/quiz_questions.json';
 import Button from '@components/Button/Button';
 import RadioButton from '@components/RadioButton/RadioButton';
-import { QuizContext } from '@contexts/QuizContext';
-import { setCurrentPage } from '@contexts/QuizContext/actions';
+import { QuizContext, regenerateOptions, setCurrentPage } from '@contexts/QuizContext';
 import { useContext, useEffect, useState } from 'react';
 import classes from './Answer.module.css';
 
 export default function Answer() {
     const [selectedOption, setSelectedOption] = useState(null);
+    const [isAnswered, setIsAnswered] = useState(false);
     const { quizState, dispatch } = useContext(QuizContext);
     const currentQuestion = quizState.selectedQuestions[quizState.currentQuestionIndex];
 
     useEffect(() => {
         const handleDigitKeyPress = e => {
+            if (isAnswered) return;
+
             const key = e.key;
             const digit = parseInt(key, 10);
 
@@ -27,11 +30,11 @@ export default function Answer() {
             }
         };
 
-        document.addEventListener('keydown', handleDigitKeyPress);
+        document.addEventListener('keyup', handleDigitKeyPress);
         return () => {
-            document.removeEventListener('keydown', handleDigitKeyPress);
+            document.removeEventListener('keyup', handleDigitKeyPress);
         };
-    }, [currentQuestion?.options]);
+    }, [currentQuestion?.options, isAnswered]);
 
     const handleOptionChange = event => {
         setSelectedOption(event.target.value);
@@ -43,23 +46,14 @@ export default function Answer() {
             return;
         }
 
-        if (quizState.currentQuestionIndex + 1 === quizState.questionCount) {
-            dispatch(setCurrentPage('Result'));
-        }
-
         const selectedRadio = document.querySelector('input[name="question-option"]:checked');
-
         if (!selectedRadio) return;
 
         const selectedOption = selectedRadio.value;
         const currentQuestion = quizState.selectedQuestions[quizState.currentQuestionIndex];
-
-        if (!currentQuestion) {
-            console.error('Текущий вопрос не найден');
-            return;
-        }
-
         const isCorrect = selectedOption === currentQuestion.correctAnswer;
+
+        setIsAnswered(true);
 
         dispatch({
             type: 'ADD_ANSWER',
@@ -71,18 +65,35 @@ export default function Answer() {
         });
 
         if (isCorrect) {
+            dispatch({ type: 'ADD_RIGHT_ANSWER', payload: selectedOption });
             dispatch({ type: 'INCREMENT_SCORE' });
         }
-
-        dispatch({
-            type: 'NEXT_QUESTION',
-            payload: quizState.currentQuestionIndex,
-        });
     };
+
+    function handleNext() {
+        dispatch(regenerateOptions(quizState.selectedQuestions, QuizData.countries, quizState.usedRightAnswerIndices));
+        if (quizState.currentQuestionIndex + 1 === quizState.questionCount) {
+            dispatch(setCurrentPage('Result'));
+        } else {
+            dispatch({ type: 'NEXT_QUESTION' });
+            setIsAnswered(false);
+            setSelectedOption(null);
+        }
+    }
+
+    function getBtnText() {
+        if (!isAnswered) {
+            return 'Ответить';
+        } else if (quizState.currentQuestionIndex + 1 === quizState.questionCount) {
+            return 'Результат';
+        }
+
+        return 'Далее';
+    }
 
     return (
         <>
-            <form action="">
+            <form action="" className={isAnswered ? classes.isAnswered : ''}>
                 <ul className={classes.answerList}>
                     {currentQuestion?.options.map((option, index) => (
                         <RadioButton
@@ -90,16 +101,22 @@ export default function Answer() {
                             option={option}
                             index={index}
                             handleOptionChange={handleOptionChange}
+                            isAnswered={isAnswered}
+                            isCorrect={isAnswered && option === currentQuestion.correctAnswer}
+                            isSelected={isAnswered && option === selectedOption}
                         />
                     ))}
                 </ul>
             </form>
             <div className={classes.submit}>
-                <div>
-                    <Button btnText="Ответить" isDisabled={!selectedOption} onClick={handleAnswer} />
-                </div>
+                <Button
+                    btnText={getBtnText()}
+                    isDisabled={!selectedOption}
+                    onClick={isAnswered ? handleNext : handleAnswer}
+                />
+
                 <div className={classes.questionPos}>
-                    {quizState.currentQuestionIndex} / {quizState.questionCount}
+                    {quizState.currentQuestionIndex + 1} / {quizState.questionCount}
                 </div>
             </div>
         </>

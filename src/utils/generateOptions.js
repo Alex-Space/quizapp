@@ -1,6 +1,10 @@
-export const generateOptions = (correctAnswer, allCountries, optionsCount = 4) => {
+export const generateOptions = (correctAnswer, allCountries, optionsCount = 4, userRightAnswers = []) => {
     const options = new Set([correctAnswer]);
-    const availableCountries = allCountries.filter(country => country !== correctAnswer);
+
+    const filteredUserRightAnswers = Array.isArray(userRightAnswers) ? userRightAnswers : [];
+    const availableCountries = allCountries.filter(
+        country => country !== correctAnswer && !filteredUserRightAnswers.includes(country),
+    );
 
     while (options.size < Math.min(optionsCount, allCountries.length)) {
         const randomIndex = Math.floor(Math.random() * availableCountries.length);

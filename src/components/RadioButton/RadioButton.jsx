@@ -1,6 +1,34 @@
+import Icon from '../Icon/Icon';
 import classes from './RadioButton.module.css';
 
-export default function RadioButton({ option, handleOptionChange, index }) {
+export default function RadioButton({ option, handleOptionChange, index, isAnswered, isCorrect, isSelected }) {
+    const getAnswerClass = () => {
+        if (!isAnswered) return classes.answer;
+
+        if (isCorrect) return `${classes.answer} ${classes.correctAnswer}`;
+        if (isSelected && !isCorrect) return `${classes.answer} ${classes.incorrectAnswer}`;
+
+        return classes.answer;
+    };
+
+    const getIconClass = () => {
+        if (!isAnswered) return 'visually-hidden';
+
+        if (isCorrect) return `${classes.icon} answer-correct`;
+        if (isSelected && !isCorrect) return `${classes.icon} answer-incorrect`;
+
+        return 'visually-hidden';
+    };
+
+    const getIconId = () => {
+        if (!isAnswered) return '#';
+
+        if (isCorrect) return `answer-correct`;
+        if (isSelected && !isCorrect) return `answer-incorrect`;
+
+        return '#';
+    };
+
     return (
         <li key={option}>
             <label htmlFor={`option-${index}`}>
@@ -11,10 +39,19 @@ export default function RadioButton({ option, handleOptionChange, index }) {
                     value={option}
                     className="visually-hidden"
                     onChange={handleOptionChange}
+                    disabled={isAnswered}
                 />
-                <div className={classes.answer}>
+                <div className={getAnswerClass()}>
                     <span className={classes.number}>{index + 1}</span>
                     <span className={classes.option}>{option}</span>
+                    <Icon
+                        iconClass={getIconClass()}
+                        iconId={`icon-${getIconId()}`}
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        title="result-icon"
+                    />
                 </div>
             </label>
         </li>
