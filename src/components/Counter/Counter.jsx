@@ -34,6 +34,17 @@ export default function Counter({ questionNumber, isQuizStarted }) {
         prevValidValue.current = String(newValue);
     };
 
+    const handleKeyDown = (e, handler) => {
+        if (e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            handler();
+        }
+
+        if (e.key === 'Enter') {
+            e.preventDefault();
+        }
+    };
+
     const handleChange = e => {
         const val = e.target.value.trim();
 
@@ -89,8 +100,14 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                 <button
                     type="button"
                     className={classes.btn}
-                    onClick={handleDecrease}
+                    onKeyDown={e => handleKeyDown(e, handleDecrease)}
+                    onClick={e => {
+                        if (e.detail > 0 || e.nativeEvent?.key === ' ') {
+                            handleDecrease();
+                        }
+                    }}
                     disabled={value <= 1 || isQuizStarted}
+                    aria-label="Уменьшить количество вопросов"
                 >
                     <Icon
                         iconClass={classes.icon}
@@ -117,8 +134,14 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                 <button
                     type="button"
                     className={classes.btn}
-                    onClick={handleIncrease}
+                    onKeyDown={e => handleKeyDown(e, handleIncrease)}
+                    onClick={e => {
+                        if (e.detail > 0 || e.nativeEvent?.key === ' ') {
+                            handleIncrease();
+                        }
+                    }}
                     disabled={value >= questions.length || isQuizStarted}
+                    aria-label="Увеличить количество вопросов"
                 >
                     <Icon
                         iconClass={classes.icon}

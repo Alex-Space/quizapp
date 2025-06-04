@@ -2,3 +2,13 @@
 	margin-bottom: 15px;
 	width: 590px;
 }
+
+.logo {
+	transition: all 0.2s;
+}
+
+.logo:hover,
+.logo:focus-visible {
+	opacity: 0.8;
+	outline: none;
+}

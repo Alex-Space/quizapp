@@ -1,19 +1,14 @@
-export const pluralize = (count, variants) => {
-    const lastTwo = count % 100;
-    const lastOne = count % 10;
+export const pluralize = (count, variants, locale = 'ru-RU') => {
+    const pluralRules = new Intl.PluralRules(locale);
+    const rule = pluralRules.select(count);
 
-    if (lastTwo >= 11 && lastTwo <= 19) {
-        return variants[2];
-    }
+    // Соответствие между правилами и индексами variants
+    const ruleToIndex = {
+        one: 0, // 1 яблоко
+        few: 1, // 2 яблока
+        many: 2, // 5 яблок
+        other: 2, // 1.5 яблока (для некоторых локалей)
+    };
 
-    switch (lastOne) {
-        case 1:
-            return variants[0];
-        case 2:
-        case 3:
-        case 4:
-            return variants[1];
-        default:
-            return variants[2];
-    }
+    return variants[ruleToIndex[rule]] || variants[2];
 };

@@ -21,6 +21,18 @@
     background: none;
 }
 
+.btn:focus,
+.icon:focus-within,
+.icon:focus-visible  {
+    outline: none;
+}
+
+.btn:focus .icon,
+.icon:focus-within .icon,
+.icon:focus-visible .icon {
+    color: var(--color-button-active);
+}
+
 .icon {
     width: 60px;
     height: 60px;
@@ -29,8 +41,13 @@
     transition: color 0.2s;
 }
 
+.icon:focus, .icon:focus-within, .icon:focus-visible {
+    outline: none;
+    color: var(--color-button-active);
+}
+
 .icon:hover {
-    color: #FF9C46;
+    color: var(--color-button-active);
 } 
 
 .questionNumber {

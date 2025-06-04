@@ -28,6 +28,10 @@
 	opacity: 0.8;
 }
 
+.btn:focus-visible:not(:disabled) {
+    opacity: 0.8;
+}
+
 .btn.active:not(:disabled) {
     opacity: 0.8;
     transform: scale(0.98);
@@ -54,4 +58,8 @@
 
 .result .btnOuter {
 	margin-bottom: 20px;
+}
+
+.btn:disabled + .keyHelper {
+    color: var(--color-disabled);
 }

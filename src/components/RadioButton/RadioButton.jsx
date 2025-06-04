@@ -1,4 +1,4 @@
-import Icon from '../Icon/Icon';
+import Icon from '@components//Icon/Icon';
 import classes from './RadioButton.module.css';
 
 export default function RadioButton({ option, handleOptionChange, index, isAnswered, isCorrect, isSelected }) {
@@ -31,7 +31,16 @@ export default function RadioButton({ option, handleOptionChange, index, isAnswe
 
     return (
         <li key={option}>
-            <label htmlFor={`option-${index}`}>
+            <label
+                htmlFor={`option-${index}`}
+                tabIndex={0}
+                onKeyUp={e => {
+                    if (e.key === ' ') {
+                        e.preventDefault();
+                        document.getElementById(`option-${index}`).click();
+                    }
+                }}
+            >
                 <input
                     type="radio"
                     id={`option-${index}`}
@@ -40,10 +49,14 @@ export default function RadioButton({ option, handleOptionChange, index, isAnswe
                     className="visually-hidden"
                     onChange={handleOptionChange}
                     disabled={isAnswered}
+                    tabIndex="-1"
+                    aria-labelledby={`option-label-${index}`}
                 />
                 <div className={getAnswerClass()}>
                     <span className={classes.number}>{index + 1}</span>
-                    <span className={classes.option}>{option}</span>
+                    <span id={`option-label-${index}`} className={classes.option}>
+                        {option}
+                    </span>
                     <Icon
                         iconClass={getIconClass()}
                         iconId={`icon-${getIconId()}`}
