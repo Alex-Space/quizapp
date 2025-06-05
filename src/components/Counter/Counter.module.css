@@ -88,6 +88,10 @@
     color: #81A1A9;
 }
 
+.started:disabled svg {
+    color: var(--color-text-dark);
+}
+
 .questionNumber {
     transition: all 0.2s;
 }

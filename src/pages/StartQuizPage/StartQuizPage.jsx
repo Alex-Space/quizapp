@@ -4,6 +4,7 @@ import illustration from '@assets/images/Illustration1.webp';
 import Button from '@components/Button/Button';
 import Card from '@components/Card/Card';
 import Counter from '@components/Counter/Counter';
+import Icon from '@components/Icon/Icon';
 import { QuizContext } from '@contexts/QuizContext';
 import { generateRandomQuestions, setCurrentPage } from '@contexts/QuizContext/actions';
 import { useContext, useState } from 'react';
@@ -11,12 +12,33 @@ import classes from './StartQuizPage.module.css';
 
 export default function StartQuizPage() {
     const [isQuizStarted, setIsQuizStarted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const { quizState, dispatch } = useContext(QuizContext);
 
     function handleStartQuiz() {
         setIsQuizStarted(true);
-        dispatch(generateRandomQuestions(QuizData.questions, QuizData.countries, quizState.questionCount));
-        dispatch(setCurrentPage('Question'));
+        setIsLoading(true);
+        setTimeout(function () {
+            dispatch(generateRandomQuestions(QuizData.questions, QuizData.countries, quizState.questionCount));
+            dispatch(setCurrentPage('Question'));
+        }, 1500);
+    }
+
+    function getBtnText() {
+        if (isLoading) {
+            return (
+                <Icon
+                    iconClass={classes.preloader}
+                    iconId="icon-preloader"
+                    width="96"
+                    height="32"
+                    viewBox="0 0 96 32"
+                    title="preloader"
+                />
+            );
+        }
+
+        return 'Начать';
     }
 
     return (
@@ -38,7 +60,7 @@ export default function StartQuizPage() {
                         <span className={classes.desc}>на викторину по странам и столицам!</span>
                     </header>
                     <Counter questionNumber={quizState.questionCount} isQuizStarted={isQuizStarted} />
-                    <Button btnText="Начать" onClick={handleStartQuiz} isDisabled={isQuizStarted} />
+                    <Button btnText={getBtnText()} onClick={handleStartQuiz} isDisabled={isQuizStarted} />
                 </Card>
             </main>
         </>

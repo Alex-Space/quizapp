@@ -1,24 +1,36 @@
 import QuizData from '@assets/data/quiz_questions.json';
 import Button from '@components/Button/Button';
+import Icon from '@components/Icon/Icon';
 import RadioButton from '@components/RadioButton/RadioButton';
 import { QuizContext, regenerateOptions, setCurrentPage } from '@contexts/QuizContext';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import classes from './Answer.module.css';
 
 export default function Answer() {
     const [selectedOption, setSelectedOption] = useState(null);
     const [isAnswered, setIsAnswered] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [isNextEnabled, setIsNextEnabled] = useState(false);
+    const isAnsweredRef = useRef(isAnswered);
+    const isLoadingRef = useRef(isLoading);
     const { quizState, dispatch } = useContext(QuizContext);
     const currentQuestion = quizState.selectedQuestions[quizState.currentQuestionIndex];
 
     useEffect(() => {
-        const handleDigitKeyPress = e => {
-            if (isAnswered) return;
+        isAnsweredRef.current = isAnswered;
+    }, [isAnswered]);
 
-            const key = e.key;
-            const digit = parseInt(key, 10);
+    useEffect(() => {
+        isLoadingRef.current = isLoading;
+    }, [isLoading]);
 
+    useEffect(() => {
+        const handleKeyPress = e => {
+            if (isAnsweredRef.current || isLoadingRef.current) return;
+
+            const digit = parseInt(e.key, 10);
             if (!isNaN(digit) && digit >= 1 && digit <= currentQuestion?.options.length) {
+                e.preventDefault();
                 const optionIndex = digit - 1;
                 const optionValue = currentQuestion.options[optionIndex];
                 setSelectedOption(optionValue);
@@ -27,14 +39,24 @@ export default function Answer() {
                 if (radioInput) {
                     radioInput.checked = true;
                 }
+                return;
+            }
+
+            if (e.key === 'Backspace' && !isAnsweredRef.current) {
+                e.preventDefault();
+                setSelectedOption(null);
+                const checkedRadio = document.querySelector('input[name="question-option"]:checked');
+                if (checkedRadio) {
+                    checkedRadio.checked = false;
+                }
             }
         };
 
-        document.addEventListener('keyup', handleDigitKeyPress);
+        document.addEventListener('keydown', handleKeyPress);
         return () => {
-            document.removeEventListener('keyup', handleDigitKeyPress);
+            document.removeEventListener('keydown', handleKeyPress);
         };
-    }, [currentQuestion?.options, isAnswered]);
+    }, [currentQuestion?.options]);
 
     const handleOptionChange = event => {
         setSelectedOption(event.target.value);
@@ -51,23 +73,31 @@ export default function Answer() {
 
         const selectedOption = selectedRadio.value;
         const currentQuestion = quizState.selectedQuestions[quizState.currentQuestionIndex];
-        const isCorrect = selectedOption === currentQuestion.correctAnswer;
 
-        setIsAnswered(true);
+        setIsLoading(true);
 
-        dispatch({
-            type: 'ADD_ANSWER',
-            payload: {
-                question: currentQuestion.question,
-                userAnswer: selectedOption,
-                isCorrect,
-            },
-        });
+        setTimeout(() => {
+            const isCorrect = selectedOption === currentQuestion.correctAnswer;
 
-        if (isCorrect) {
-            dispatch({ type: 'ADD_RIGHT_ANSWER', payload: selectedOption });
-            dispatch({ type: 'INCREMENT_SCORE' });
-        }
+            setIsAnswered(true);
+
+            dispatch({
+                type: 'ADD_ANSWER',
+                payload: {
+                    question: currentQuestion.question,
+                    userAnswer: selectedOption,
+                    isCorrect,
+                },
+            });
+
+            if (isCorrect) {
+                dispatch({ type: 'ADD_RIGHT_ANSWER', payload: selectedOption });
+                dispatch({ type: 'INCREMENT_SCORE' });
+            }
+
+            setIsNextEnabled(true);
+            setIsLoading(false);
+        }, 1500);
     };
 
     function handleNext() {
@@ -78,17 +108,31 @@ export default function Answer() {
             dispatch({ type: 'NEXT_QUESTION' });
             setIsAnswered(false);
             setSelectedOption(null);
+            setIsNextEnabled(false);
         }
     }
 
     function getBtnText() {
-        if (!isAnswered) {
+        if (isLoading) {
+            return (
+                <Icon
+                    iconClass={classes.preloader}
+                    iconId="icon-preloader"
+                    width="96"
+                    height="32"
+                    viewBox="0 0 96 32"
+                    title="preloader"
+                />
+            );
+        } else if (!isAnswered) {
             return 'Ответить';
+        } else if (isNextEnabled) {
+            return 'Далее';
         } else if (quizState.currentQuestionIndex + 1 === quizState.questionCount) {
             return 'Результат';
         }
 
-        return 'Далее';
+        return 'Ответить';
     }
 
     return (
@@ -104,6 +148,8 @@ export default function Answer() {
                             isAnswered={isAnswered}
                             isCorrect={isAnswered && option === currentQuestion.correctAnswer}
                             isSelected={isAnswered && option === selectedOption}
+                            selectedOption={selectedOption}
+                            disabled={isAnswered || isLoading}
                         />
                     ))}
                 </ul>
@@ -111,8 +157,8 @@ export default function Answer() {
             <div className={classes.submit}>
                 <Button
                     btnText={getBtnText()}
-                    isDisabled={!selectedOption}
-                    onClick={isAnswered ? handleNext : handleAnswer}
+                    isDisabled={!selectedOption || isLoading}
+                    onClick={isNextEnabled ? handleNext : handleAnswer}
                 />
 
                 <div className={classes.questionPos}>

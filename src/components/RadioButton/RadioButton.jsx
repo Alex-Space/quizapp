@@ -1,7 +1,16 @@
-import Icon from '@components//Icon/Icon';
+import Icon from '@components/Icon/Icon';
 import classes from './RadioButton.module.css';
 
-export default function RadioButton({ option, handleOptionChange, index, isAnswered, isCorrect, isSelected }) {
+export default function RadioButton({
+    option,
+    handleOptionChange,
+    index,
+    isAnswered,
+    isCorrect,
+    isSelected,
+    selectedOption,
+    disabled,
+}) {
     const getAnswerClass = () => {
         if (!isAnswered) return classes.answer;
 
@@ -35,7 +44,7 @@ export default function RadioButton({ option, handleOptionChange, index, isAnswe
                 htmlFor={`option-${index}`}
                 tabIndex={0}
                 onKeyUp={e => {
-                    if (e.key === ' ') {
+                    if (e.key === ' ' && !disabled) {
                         e.preventDefault();
                         document.getElementById(`option-${index}`).click();
                     }
@@ -48,9 +57,10 @@ export default function RadioButton({ option, handleOptionChange, index, isAnswe
                     value={option}
                     className="visually-hidden"
                     onChange={handleOptionChange}
-                    disabled={isAnswered}
+                    disabled={disabled}
                     tabIndex="-1"
                     aria-labelledby={`option-label-${index}`}
+                    checked={selectedOption === option}
                 />
                 <div className={getAnswerClass()}>
                     <span className={classes.number}>{index + 1}</span>

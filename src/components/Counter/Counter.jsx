@@ -99,7 +99,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
             <div className={classes.inner}>
                 <button
                     type="button"
-                    className={classes.btn}
+                    className={`${classes.btn} ${isQuizStarted ? classes.started : ''}`}
                     onKeyDown={e => handleKeyDown(e, handleDecrease)}
                     onClick={e => {
                         if (e.detail > 0 || e.nativeEvent?.key === ' ') {
@@ -133,7 +133,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                 />
                 <button
                     type="button"
-                    className={classes.btn}
+                    className={`${classes.btn} ${isQuizStarted ? classes.started : ''}`}
                     onKeyDown={e => handleKeyDown(e, handleIncrease)}
                     onClick={e => {
                         if (e.detail > 0 || e.nativeEvent?.key === ' ') {
