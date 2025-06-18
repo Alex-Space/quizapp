@@ -1,10 +1,7 @@
 import QuizData from '@assets/data/quiz_questions.json';
-import illustration_alt from '@assets/images/Illustration1.png';
-import illustration from '@assets/images/Illustration1.webp';
-import Button from '@components/Button/Button';
+import LoadingButton from '@components/Button/LoadingButton';
 import Card from '@components/Card/Card';
 import Counter from '@components/Counter/Counter';
-import Icon from '@components/Icon/Icon';
 import { QuizContext } from '@contexts/QuizContext';
 import { generateRandomQuestions, setCurrentPage } from '@contexts/QuizContext/actions';
 import { useContext, useState } from 'react';
@@ -24,30 +21,13 @@ export default function StartQuizPage() {
         }, 1500);
     }
 
-    function getBtnText() {
-        if (isLoading) {
-            return (
-                <Icon
-                    iconClass={classes.preloader}
-                    iconId="icon-preloader"
-                    width="96"
-                    height="32"
-                    viewBox="0 0 96 32"
-                    title="preloader"
-                />
-            );
-        }
-
-        return 'Начать';
-    }
-
     return (
         <>
             <main className={classes.welcome}>
                 <picture>
-                    <source srcSet={illustration} type="image/webp" />
+                    <source srcSet="/images/Illustration1.webp" type="image/webp" />
                     <img
-                        src={illustration_alt}
+                        src="/images/Illustration1.png"
                         alt="illustration"
                         className={classes.illustration}
                         width={135}
@@ -60,7 +40,12 @@ export default function StartQuizPage() {
                         <span className={classes.desc}>на викторину по странам и столицам!</span>
                     </header>
                     <Counter questionNumber={quizState.questionCount} isQuizStarted={isQuizStarted} />
-                    <Button btnText={getBtnText()} onClick={handleStartQuiz} isDisabled={isQuizStarted} />
+                    <LoadingButton
+                        isLoading={isLoading}
+                        defaultText="Начать"
+                        onClick={handleStartQuiz}
+                        isDisabled={isQuizStarted}
+                    />
                 </Card>
             </main>
         </>

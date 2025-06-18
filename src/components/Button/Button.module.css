@@ -3,7 +3,7 @@
     flex-direction: column;
     align-items: center;
     font-size: 10px;
-    line-height: 1.2;
+    line-height: 12px;
 	position: relative;
 }
 
@@ -15,13 +15,15 @@
     height: 72px;
     border: none;
     color: var(--color-text-light);
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
     font-weight: 700;
     font-size: 20px;
-    line-height: 1.2;
+    line-height: 24px;
     text-align: center;
     cursor: pointer;
     position: relative;
 	transition: opacity 0.2s;
+    letter-spacing: 0.4px;
 }
 
 .btn:hover:not(:disabled) {
@@ -52,7 +54,7 @@
 
 .keyHelper {
 	position: absolute;
-	bottom: -19px;
+	bottom: -20px;
     letter-spacing: 0.2px;
 }
 

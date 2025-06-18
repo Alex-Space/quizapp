@@ -107,7 +107,7 @@ html {
 }
 
 body {
-    line-height: 1;
+    line-height: 100%;
     letter-spacing: 0.6px;
 }
 

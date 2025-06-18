@@ -34,7 +34,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
         prevValidValue.current = String(newValue);
     };
 
-    const handleKeyDown = (e, handler) => {
+    const handleKeyUp = (e, handler) => {
         if (e.key === ' ' || e.key === 'Spacebar') {
             e.preventDefault();
             handler();
@@ -42,6 +42,8 @@ export default function Counter({ questionNumber, isQuizStarted }) {
 
         if (e.key === 'Enter') {
             e.preventDefault();
+            e.stopPropagation();
+            handler();
         }
     };
 
@@ -49,26 +51,21 @@ export default function Counter({ questionNumber, isQuizStarted }) {
         const val = e.target.value.trim();
 
         if (val === '') {
-            setInputValue('1');
-            setValue(1);
-            prevValidValue.current = '1';
+            setInputValue('');
             return;
         }
 
         if (/^\d+$/.test(val)) {
-            if (val === '0') {
-                setInputValue('1');
-                setValue(1);
-                prevValidValue.current = '1';
-                return;
-            }
-
             if (val.length > 1 && val.startsWith('0')) {
                 setInputValue(prevValidValue.current);
                 return;
             }
 
             let num = parseInt(val, 10);
+
+            if (num === 0) {
+                num = 1;
+            }
 
             if (num > questions.length) {
                 num = questions.length;
@@ -79,6 +76,14 @@ export default function Counter({ questionNumber, isQuizStarted }) {
             prevValidValue.current = String(num);
         } else {
             setInputValue(prevValidValue.current);
+        }
+    };
+
+    const handleBlur = () => {
+        if (inputValue === '' || inputValue === '0') {
+            setInputValue('1');
+            setValue(1);
+            prevValidValue.current = '1';
         }
     };
 
@@ -100,7 +105,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                 <button
                     type="button"
                     className={`${classes.btn} ${isQuizStarted ? classes.started : ''}`}
-                    onKeyDown={e => handleKeyDown(e, handleDecrease)}
+                    onKeyUp={e => handleKeyUp(e, handleDecrease)}
                     onClick={e => {
                         if (e.detail > 0 || e.nativeEvent?.key === ' ') {
                             handleDecrease();
@@ -109,14 +114,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                     disabled={value <= 1 || isQuizStarted}
                     aria-label="Уменьшить количество вопросов"
                 >
-                    <Icon
-                        iconClass={classes.icon}
-                        iconId="icon-minus"
-                        width="60"
-                        height="60"
-                        viewBox="0 0 60 60"
-                        title="minus"
-                    />
+                    <Icon name="minus" className={classes.icon} />
                 </button>
                 <input
                     type="text"
@@ -125,6 +123,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                     value={displayedValue}
                     id="questions-number"
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     disabled={isQuizStarted}
                     inputMode="numeric"
                     pattern="[0-9]*"
@@ -134,7 +133,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                 <button
                     type="button"
                     className={`${classes.btn} ${isQuizStarted ? classes.started : ''}`}
-                    onKeyDown={e => handleKeyDown(e, handleIncrease)}
+                    onKeyUp={e => handleKeyUp(e, handleIncrease)}
                     onClick={e => {
                         if (e.detail > 0 || e.nativeEvent?.key === ' ') {
                             handleIncrease();
@@ -143,14 +142,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                     disabled={value >= questions.length || isQuizStarted}
                     aria-label="Увеличить количество вопросов"
                 >
-                    <Icon
-                        iconClass={classes.icon}
-                        iconId="icon-plus"
-                        width="60"
-                        height="60"
-                        viewBox="0 0 60 60"
-                        title="plus"
-                    />
+                    <Icon name="plus" className={classes.icon} />
                 </button>
             </div>
         </div>

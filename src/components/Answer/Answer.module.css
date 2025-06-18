@@ -16,7 +16,7 @@
 .questionPos {
     font-weight: 700;
     font-size: 20px;
-    line-height: 1.2;
+    line-height: 32px;
 }
 
 .isAnswered div {
@@ -30,4 +30,6 @@
     top: 0;
     bottom: 0;
     margin: auto;
+    width: 96px;
+    height: 32px;
 }

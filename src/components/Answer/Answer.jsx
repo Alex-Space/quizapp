@@ -1,6 +1,5 @@
 import QuizData from '@assets/data/quiz_questions.json';
-import Button from '@components/Button/Button';
-import Icon from '@components/Icon/Icon';
+import LoadingButton from '@components/Button/LoadingButton';
 import RadioButton from '@components/RadioButton/RadioButton';
 import { QuizContext, regenerateOptions, setCurrentPage } from '@contexts/QuizContext';
 import { useContext, useEffect, useRef, useState } from 'react';
@@ -34,29 +33,46 @@ export default function Answer() {
                 const optionIndex = digit - 1;
                 const optionValue = currentQuestion.options[optionIndex];
                 setSelectedOption(optionValue);
+                return;
+            }
 
-                const radioInput = document.querySelector(`input[value="${optionValue}"]`);
-                if (radioInput) {
-                    radioInput.checked = true;
-                }
+            if ((e.key === 'ArrowDown' || e.key === 'ArrowRight') && currentQuestion?.options) {
+                e.preventDefault();
+                const currentIndex = selectedOption
+                    ? currentQuestion.options.indexOf(selectedOption)
+                    : -1;
+                const nextIndex = currentIndex < currentQuestion.options.length - 1 
+                    ? currentIndex + 1 
+                    : 0;
+                const nextOption = currentQuestion.options[nextIndex];
+                setSelectedOption(nextOption);
+                return;
+            }
+
+            if ((e.key === 'ArrowUp' || e.key === 'ArrowLeft') && currentQuestion?.options) {
+                e.preventDefault();
+                const currentIndex = selectedOption
+                    ? currentQuestion.options.indexOf(selectedOption)
+                    : 0;
+                const prevIndex = currentIndex > 0 
+                    ? currentIndex - 1 
+                    : currentQuestion.options.length - 1;
+                const prevOption = currentQuestion.options[prevIndex];
+                setSelectedOption(prevOption);
                 return;
             }
 
             if (e.key === 'Backspace' && !isAnsweredRef.current) {
                 e.preventDefault();
                 setSelectedOption(null);
-                const checkedRadio = document.querySelector('input[name="question-option"]:checked');
-                if (checkedRadio) {
-                    checkedRadio.checked = false;
-                }
             }
         };
 
-        document.addEventListener('keydown', handleKeyPress);
+        document.addEventListener('keyup', handleKeyPress);
         return () => {
-            document.removeEventListener('keydown', handleKeyPress);
+            document.removeEventListener('keyup', handleKeyPress);
         };
-    }, [currentQuestion?.options]);
+    }, [currentQuestion?.options, selectedOption]);
 
     const handleOptionChange = event => {
         setSelectedOption(event.target.value);
@@ -68,12 +84,9 @@ export default function Answer() {
             return;
         }
 
-        const selectedRadio = document.querySelector('input[name="question-option"]:checked');
-        if (!selectedRadio) return;
+        if (!selectedOption) return;
 
-        const selectedOption = selectedRadio.value;
         const currentQuestion = quizState.selectedQuestions[quizState.currentQuestionIndex];
-
         setIsLoading(true);
 
         setTimeout(() => {
@@ -112,28 +125,16 @@ export default function Answer() {
         }
     }
 
-    function getBtnText() {
-        if (isLoading) {
-            return (
-                <Icon
-                    iconClass={classes.preloader}
-                    iconId="icon-preloader"
-                    width="96"
-                    height="32"
-                    viewBox="0 0 96 32"
-                    title="preloader"
-                />
-            );
-        } else if (!isAnswered) {
+    const getButtonText = () => {
+        if (!isAnswered) {
             return 'Ответить';
         } else if (isNextEnabled) {
             return 'Далее';
         } else if (quizState.currentQuestionIndex + 1 === quizState.questionCount) {
             return 'Результат';
         }
-
         return 'Ответить';
-    }
+    };
 
     return (
         <>
@@ -155,12 +156,12 @@ export default function Answer() {
                 </ul>
             </form>
             <div className={classes.submit}>
-                <Button
-                    btnText={getBtnText()}
-                    isDisabled={!selectedOption || isLoading}
+                <LoadingButton
+                    isLoading={isLoading}
+                    defaultText={getButtonText()}
                     onClick={isNextEnabled ? handleNext : handleAnswer}
+                    isDisabled={!selectedOption}
                 />
-
                 <div className={classes.questionPos}>
                     {quizState.currentQuestionIndex + 1} / {quizState.questionCount}
                 </div>

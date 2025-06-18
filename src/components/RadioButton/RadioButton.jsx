@@ -29,26 +29,32 @@ export default function RadioButton({
         return 'visually-hidden';
     };
 
-    const getIconId = () => {
-        if (!isAnswered) return '#';
+    const getIconName = () => {
+        if (!isAnswered) return null;
 
-        if (isCorrect) return `answer-correct`;
-        if (isSelected && !isCorrect) return `answer-incorrect`;
+        if (isCorrect) return 'answer-correct';
+        if (isSelected && !isCorrect) return 'answer-incorrect';
 
-        return '#';
+        return null;
     };
+
+    const handleKeyUp = (e) => {
+        if (disabled) return;
+
+        if (e.key === ' ') {
+            e.preventDefault();
+            document.getElementById(`option-${index}`).click();
+        }
+    };
+
+    const iconName = getIconName();
 
     return (
         <li key={option}>
             <label
                 htmlFor={`option-${index}`}
                 tabIndex={0}
-                onKeyUp={e => {
-                    if (e.key === ' ' && !disabled) {
-                        e.preventDefault();
-                        document.getElementById(`option-${index}`).click();
-                    }
-                }}
+                onKeyUp={handleKeyUp}
             >
                 <input
                     type="radio"
@@ -67,14 +73,7 @@ export default function RadioButton({
                     <span id={`option-label-${index}`} className={classes.option}>
                         {option}
                     </span>
-                    <Icon
-                        iconClass={getIconClass()}
-                        iconId={`icon-${getIconId()}`}
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        title="result-icon"
-                    />
+                    {iconName && <Icon name={iconName} className={getIconClass()} />}
                 </div>
             </label>
         </li>

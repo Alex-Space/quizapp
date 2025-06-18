@@ -5,8 +5,8 @@
 .label {
     font-weight: 500;
     font-size: 28px;
-    line-height: 1.14;
-    margin-bottom: 16px;
+    line-height: 32px;
+    margin-bottom: 18px;
     display: inline-block;
     letter-spacing: 0.8px;
 }

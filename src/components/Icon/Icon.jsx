@@ -1,8 +1,9 @@
-export default function Icon({ iconClass, iconId, width, height, viewBox, title }) {
+import classes from './Icon.module.css';
+
+export default function Icon({ name, className }) {
     return (
-        <svg className={iconClass} width={width} height={height} viewBox={viewBox}>
-            <title>{title}</title>
-            <use href={`#${iconId}`} fill="currentColor" />
+        <svg className={`${classes.icon} ${className || ''}`}>
+            <use href={`#icon-${name}`} />
         </svg>
     );
 }

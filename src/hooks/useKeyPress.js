@@ -2,15 +2,15 @@ import { useEffect } from 'react';
 
 export const useKeyPress = (targetKey, callback) => {
     useEffect(() => {
-        const handleKeyDown = e => {
+        const handleKeyUp = e => {
             if (e.key === targetKey) {
                 callback();
             }
         };
 
-        document.addEventListener('keyup', handleKeyDown);
+        document.addEventListener('keyup', handleKeyUp);
         return () => {
-            document.removeEventListener('keyup', handleKeyDown);
+            document.removeEventListener('keyup', handleKeyUp);
         };
     }, [targetKey, callback]);
 };

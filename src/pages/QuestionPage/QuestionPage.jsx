@@ -5,6 +5,7 @@ import Question from '@components/Question/Question';
 import { QuizContext, resetQuiz } from '@contexts/QuizContext';
 import { useContext } from 'react';
 import classes from './QuestionPage.module.css';
+
 export default function QuestionPage() {
     const { quizState, dispatch } = useContext(QuizContext);
 
@@ -43,14 +44,7 @@ export default function QuestionPage() {
         <>
             <main className={classes.questions}>
                 <button className={classes.btn} onClick={handleClick}>
-                    <Icon
-                        iconClass={classes.icon}
-                        iconId="icon-close"
-                        width="40"
-                        height="40"
-                        viewBox="0 0 40 40"
-                        title="close"
-                    />
+                    <Icon name="close" className={classes.icon} />
                 </button>
                 <Card>
                     <Question />

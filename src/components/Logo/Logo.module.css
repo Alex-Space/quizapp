@@ -1,10 +1,14 @@
 .logoContainer {
-	margin-bottom: 15px;
+	margin-bottom: 16px;
 	width: 590px;
 }
 
 .logo {
 	transition: all 0.2s;
+
+	img {
+		display: block;
+	}
 }
 
 .logo:hover,

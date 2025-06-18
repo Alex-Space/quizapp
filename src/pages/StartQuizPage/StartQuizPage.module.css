@@ -17,7 +17,7 @@
 
 .h1 {
 	font-size: 36px;
-	line-height: 1.22;
+	line-height: 1.2;
 	margin-bottom: 24px;
 	font-weight: 700;
 	margin-bottom: 8px;
@@ -36,4 +36,6 @@
 	top: 0;
 	bottom: 0;
 	margin: auto;
+	width: 96px;
+	height: 32px;
 }

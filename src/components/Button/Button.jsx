@@ -27,7 +27,7 @@ export default function Button({ btnText, isDisabled = false, onClick }) {
                 className={classes.btn}
                 onClick={handleClick}
                 disabled={isDisabled}
-                onKeyDown={e => e.key === 'Enter' && e.preventDefault()}
+                onKeyUp={e => e.key === 'Enter' && e.preventDefault()}
             >
                 {btnText}
             </button>

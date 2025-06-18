@@ -24,6 +24,8 @@
 
 .icon {
     color: var(--color-text-light);
+    width: 40px;
+    height: 40px;
 }
 
 .questions {
