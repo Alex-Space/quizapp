@@ -68,3 +68,29 @@ label:focus-visible div {
     background: var(--color-button-active);
     color: var(--color-text-light); 
 }
+
+@media screen and (max-width: 620px) {
+    .answer {
+        padding: 10px 12px;
+        border-width: 2px;
+        margin-bottom: 8px;
+
+        .number {
+            margin-right: 4px;
+        }
+
+        span {
+            font-size: 14px;
+            line-height: 18px;
+        }
+    }
+
+    input[type="radio"]:checked + .answer {
+        border-width: 2px;
+    }
+
+    .icon {
+        right: 10px;
+        top: 11px;
+    }
+}

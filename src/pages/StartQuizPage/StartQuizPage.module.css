@@ -17,16 +17,17 @@
 
 .h1 {
 	font-size: 36px;
-	line-height: 1.2;
+	line-height: 43px;
 	margin-bottom: 24px;
 	font-weight: 700;
 	margin-bottom: 8px;
-}
+} 
 
 .desc {
 	font-size: 28px;
 	font-weight: 500;
-	line-height: 1.14;
+	line-height: 32px;
+	letter-spacing: 0.7px;
 }
 
 .preloader {
@@ -38,4 +39,41 @@
 	margin: auto;
 	width: 96px;
 	height: 32px;
+}
+
+@media screen and (max-width: 620px) {
+	.welcome {
+		width: 343px;
+	}
+
+	.illustration {
+		width: 90px;
+		height: 97px;
+	}
+
+	.h1 {
+		font-size: 24px;
+		line-height: 28px;
+		letter-spacing: 0.4px;
+	}
+
+	.desc {
+		font-size: 18px;
+		line-height: 22px;
+		padding-inline: 35px;
+		letter-spacing: 0.5px;
+		display: inline-block;
+		max-width: 100%;
+		word-wrap: break-word;
+	}
+
+	.header {
+		padding-inline: 0;
+		margin-bottom: 16px;
+	}
+
+	.illustration {
+		right: 0;
+		top: -62px;
+	}
 }

@@ -33,3 +33,20 @@
     width: 96px;
     height: 32px;
 }
+
+@media screen and (max-width: 768px) {
+    .submit {
+        margin-bottom: 0;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .answerList {
+        margin-bottom: 16px;
+    }
+
+    .questionPos {
+        font-size: 14px;
+        line-height: 18px;
+    }
+}

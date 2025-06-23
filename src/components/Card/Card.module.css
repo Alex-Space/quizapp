@@ -7,3 +7,18 @@
     color: var(--color-text-dark);
     text-align: center;
 }
+
+@media screen and (max-width: 768px) {
+    .card {
+        min-height: 440px;
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .card {
+        width: 343px;
+        min-height: 278px;
+        margin-inline: auto;
+        padding: 16px;
+    } 
+}

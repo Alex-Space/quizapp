@@ -16,3 +16,18 @@
 	opacity: 0.8;
 	outline: none;
 }
+
+@media screen and (max-width: 620px) {
+	.logoContainer {
+		margin-bottom: 8px;
+		width: 343px;
+	}
+
+	.logo {
+		
+		img {
+			width: 146px;
+			height: 40px;
+		}
+	}
+}

@@ -7,4 +7,11 @@
     margin: auto;
     width: 96px;
     height: 32px;
+}
+
+@media screen and (max-width: 620px) {
+    .preloader {
+        width: 55px;
+        height: 26px;
+    }
 } 

@@ -18,3 +18,21 @@
     line-height: 32px;
     letter-spacing: 0.76px;
 }
+
+@media screen and (max-width: 620px) {
+    .quizImage {
+        min-width: 72px;
+        height: 48px;
+        margin-bottom: 8px;
+    }
+
+    .desc {
+        font-size: 18px;
+        line-height: 22px;
+        letter-spacing: 0.5px;
+    }
+
+    .header {
+        margin-bottom: 14px;
+    }
+}

@@ -4,10 +4,21 @@ import { QuizContext } from '@contexts/QuizContext';
 import { useKeyPress } from '@hooks/useKeyPress';
 import { useContext, useEffect, useRef, useState } from 'react';
 import classes from './Counter.module.css';
+import { mobileWidth } from '@utils/constants';
 
 export default function Counter({ questionNumber, isQuizStarted }) {
     const { dispatch } = useContext(QuizContext);
     const questions = QuizData.questions;
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= mobileWidth);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth <= mobileWidth);
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     const [inputValue, setInputValue] = useState(String(questionNumber));
     const [value, setValue] = useState(questionNumber);
@@ -114,7 +125,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                     disabled={value <= 1 || isQuizStarted}
                     aria-label="Уменьшить количество вопросов"
                 >
-                    <Icon name="minus" className={classes.icon} />
+                    <Icon name={isMobile ? "minus-mobile" : "minus"} className={classes.icon} />
                 </button>
                 <input
                     type="text"
@@ -142,7 +153,7 @@ export default function Counter({ questionNumber, isQuizStarted }) {
                     disabled={value >= questions.length || isQuizStarted}
                     aria-label="Увеличить количество вопросов"
                 >
-                    <Icon name="plus" className={classes.icon} />
+                    <Icon name={isMobile ? "plus-mobile" : "plus"} className={classes.icon} />
                 </button>
             </div>
         </div>
