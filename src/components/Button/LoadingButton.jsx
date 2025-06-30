@@ -1,4 +1,4 @@
-import Icon from '@components/Icon/Icon';
+import {Icon} from '@components';
 import { mobileWidth } from '@utils/constants';
 import { useEffect, useState } from 'react';
 import Button from './Button';

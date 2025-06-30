@@ -6,7 +6,7 @@
     font-weight: 500;
     font-size: 28px;
     line-height: 32px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     display: inline-block;
     letter-spacing: 0.8px;
 }
@@ -21,6 +21,14 @@
     background: none;
 }
 
+.btn .icon {
+    width: 60px;
+    height: 60px;
+    display: block;
+    color: var(--color-text-dark);
+    transition: color 0.2s;
+}
+
 .btn:focus,
 .icon:focus-within,
 .icon:focus-visible  {
@@ -31,14 +39,6 @@
 .icon:focus-within .icon,
 .icon:focus-visible .icon {
     color: var(--color-button-active);
-}
-
-.icon {
-    width: 60px;
-    height: 60px;
-    display: block;
-    color: var(--color-text-dark);
-    transition: color 0.2s;
 }
 
 .icon:focus, .icon:focus-within, .icon:focus-visible {
@@ -107,7 +107,7 @@
         font-size: 18px;
         line-height: 22px;
         letter-spacing: 0.5px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
 
     .questionNumber {
@@ -124,7 +124,7 @@
         height: 40px;
     }
 
-    .icon {
+    .btn .icon {
         width: 40px;
         height: 40px;
     }

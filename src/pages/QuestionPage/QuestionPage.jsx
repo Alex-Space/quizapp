@@ -1,7 +1,4 @@
-import Answer from '@components/Answer/Answer';
-import Card from '@components/Card/Card';
-import Icon from '@components/Icon/Icon';
-import Question from '@components/Question/Question';
+import { Answer, Card, Icon, Question } from '@components';
 import { QuizContext, resetQuiz } from '@contexts/QuizContext';
 import { useContext } from 'react';
 import classes from './QuestionPage.module.css';
@@ -43,7 +40,8 @@ export default function QuestionPage() {
     return (
         <>
             <main className={classes.questions}>
-                <button className={classes.btn} onClick={handleClick}>
+                <h1 className="visually-hidden">Викторина с вопросами</h1>
+                <button className={classes.btn} onClick={handleClick} type="button">
                     <Icon name="close" className={classes.icon} />
                 </button>
                 <Card>

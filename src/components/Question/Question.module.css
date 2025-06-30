@@ -6,8 +6,8 @@
 }
 
 .quizImage {
-    min-width: 90px;
     height: 60px;
+    width: auto;
     margin-bottom: 15px;
     border-radius: 10px
 }

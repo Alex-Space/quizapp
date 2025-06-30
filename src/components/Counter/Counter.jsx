@@ -1,10 +1,10 @@
 import * as QuizData from '@assets/data/quiz_questions.json';
-import Icon from '@components/Icon/Icon';
+import { Icon } from '@components';
 import { QuizContext } from '@contexts/QuizContext';
 import { useKeyPress } from '@hooks/useKeyPress';
+import { mobileWidth } from '@utils/constants';
 import { useContext, useEffect, useRef, useState } from 'react';
 import classes from './Counter.module.css';
-import { mobileWidth } from '@utils/constants';
 
 export default function Counter({ questionNumber, isQuizStarted }) {
     const { dispatch } = useContext(QuizContext);

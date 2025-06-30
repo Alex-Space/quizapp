@@ -1,6 +1,5 @@
 import QuizData from '@assets/data/quiz_questions.json';
-import LoadingButton from '@components/Button/LoadingButton';
-import RadioButton from '@components/RadioButton/RadioButton';
+import { LoadingButton, RadioButton } from '@components';
 import { QuizContext, regenerateOptions, setCurrentPage } from '@contexts/QuizContext';
 import { useContext, useEffect, useRef, useState } from 'react';
 import classes from './Answer.module.css';
@@ -33,6 +32,10 @@ export default function Answer() {
                 const optionIndex = digit - 1;
                 const optionValue = currentQuestion.options[optionIndex];
                 setSelectedOption(optionValue);
+                const label = document.querySelector(`label[for="option-${optionIndex}"]`);
+                if (label) {
+                    label.focus();
+                }
                 return;
             }
 
@@ -46,6 +49,10 @@ export default function Answer() {
                     : 0;
                 const nextOption = currentQuestion.options[nextIndex];
                 setSelectedOption(nextOption);
+                const label = document.querySelector(`label[for="option-${nextIndex}"]`);
+                if (label) {
+                    label.focus();
+                }
                 return;
             }
 
@@ -59,6 +66,10 @@ export default function Answer() {
                     : currentQuestion.options.length - 1;
                 const prevOption = currentQuestion.options[prevIndex];
                 setSelectedOption(prevOption);
+                const label = document.querySelector(`label[for="option-${prevIndex}"]`);
+                if (label) {
+                    label.focus();
+                }
                 return;
             }
 
@@ -128,10 +139,10 @@ export default function Answer() {
     const getButtonText = () => {
         if (!isAnswered) {
             return 'Ответить';
+        } else if (isAnswered && quizState.currentQuestionIndex + 1 === quizState.questionCount) {
+            return 'Результат';
         } else if (isNextEnabled) {
             return 'Далее';
-        } else if (quizState.currentQuestionIndex + 1 === quizState.questionCount) {
-            return 'Результат';
         }
         return 'Ответить';
     };

@@ -1,4 +1,4 @@
-.preloader {
+button .preloader {
     position: absolute;
     left: 0;
     right: 0;
@@ -10,7 +10,7 @@
 }
 
 @media screen and (max-width: 620px) {
-    .preloader {
+    button .preloader {
         width: 55px;
         height: 26px;
     }

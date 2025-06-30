@@ -1,7 +1,4 @@
-import illustration_alt from '@assets/images/Illustration2.png';
-import illustration from '@assets/images/Illustration2.webp';
-import Button from '@components/Button/Button';
-import Card from '@components/Card/Card';
+import { Button, Card } from '@components';
 import { QuizContext, resetQuiz } from '@contexts/QuizContext';
 import { mistakeWord, questionWord } from '@utils/constants';
 import { useContext } from 'react';
@@ -21,9 +18,9 @@ export default function ResultPage() {
             <main className={classes.result}>
                 <Card>
                     <picture>
-                        <source srcSet={illustration} type="image/webp" />
+                        <source srcSet="/images/illustration2.webp" type="image/webp" />
                         <img
-                            src={illustration_alt}
+                            src="/images/illustration2.png"
                             alt="illustration"
                             className={classes.illustration}
                             width={196}

@@ -1,4 +1,4 @@
-import Icon from '@components/Icon/Icon';
+import { Icon } from '@components';
 import classes from './RadioButton.module.css';
 
 export default function RadioButton({
@@ -47,6 +47,12 @@ export default function RadioButton({
         }
     };
 
+    const handleFocus = () => {
+        if (!disabled) {
+            document.getElementById(`option-${index}`).click();
+        }
+    };
+
     const iconName = getIconName();
 
     return (
@@ -55,6 +61,7 @@ export default function RadioButton({
                 htmlFor={`option-${index}`}
                 tabIndex={0}
                 onKeyUp={handleKeyUp}
+                onFocus={handleFocus}
             >
                 <input
                     type="radio"

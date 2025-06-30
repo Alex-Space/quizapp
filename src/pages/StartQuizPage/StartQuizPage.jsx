@@ -1,7 +1,5 @@
 import QuizData from '@assets/data/quiz_questions.json';
-import LoadingButton from '@components/Button/LoadingButton';
-import Card from '@components/Card/Card';
-import Counter from '@components/Counter/Counter';
+import { Card, Counter, LoadingButton } from '@components';
 import { QuizContext } from '@contexts/QuizContext';
 import { generateRandomQuestions, setCurrentPage } from '@contexts/QuizContext/actions';
 import { useContext, useState } from 'react';
@@ -25,9 +23,9 @@ export default function StartQuizPage() {
         <>
             <main className={classes.welcome}>
                 <picture>
-                    <source srcSet="/images/Illustration1.webp" type="image/webp" />
+                    <source srcSet="/images/illustration1.webp" type="image/webp" />
                     <img
-                        src="/images/Illustration1.png"
+                        src="/images/illustration1.png"
                         alt="illustration"
                         className={classes.illustration}
                         width={135}

@@ -25,6 +25,7 @@ export default function Question() {
                 <img
                     src={currentQuestion.flag}
                     alt="Флаг страны"
+                    width={100}
                     height={60}
                     className={classes.quizImage}
                     onError={e => {
