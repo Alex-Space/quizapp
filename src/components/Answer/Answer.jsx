@@ -1,4 +1,4 @@
-import QuizData from '@assets/data/quiz_questions.json';
+import QuizData from '@/data/quiz_questions.json';
 import { LoadingButton, RadioButton } from '@components';
 import { QuizContext, regenerateOptions, setCurrentPage } from '@contexts/QuizContext';
 import { useContext, useEffect, useRef, useState } from 'react';

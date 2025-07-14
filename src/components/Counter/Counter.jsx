@@ -1,4 +1,4 @@
-import * as QuizData from '@assets/data/quiz_questions.json';
+import * as QuizData from '@/data/quiz_questions.json';
 import { Icon } from '@components';
 import { QuizContext } from '@contexts/QuizContext';
 import { useKeyPress } from '@hooks/useKeyPress';

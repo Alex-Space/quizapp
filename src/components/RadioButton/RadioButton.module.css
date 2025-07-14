@@ -5,6 +5,9 @@
     text-align: left;
     margin-bottom: 16px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 input[type="radio"]:not(:disabled) + .answer:hover {
@@ -28,6 +31,7 @@ input[type="radio"]:not(:disabled) + .answer:hover {
 
 .option {
     font-weight: 500;
+    flex: 1;
 }
 
 .answer {
@@ -51,12 +55,6 @@ input[type="radio"]:checked + .incorrectAnswer {
     background-color: var(--color-incorrect);
     border-color: var(--color-incorrect);
     color: var(--color-text-light);
-}
-
-.icon {
-    position: absolute;
-    right: 12px;
-    top: 12px;
 }
 
 label:focus-visible {

@@ -1,4 +1,4 @@
-import QuizData from '@assets/data/quiz_questions.json';
+import QuizData from '@/data/quiz_questions.json';
 import { Card, Counter, LoadingButton } from '@components';
 import { QuizContext } from '@contexts/QuizContext';
 import { generateRandomQuestions, setCurrentPage } from '@contexts/QuizContext/actions';
