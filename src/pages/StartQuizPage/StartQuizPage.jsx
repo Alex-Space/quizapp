@@ -23,9 +23,9 @@ export default function StartQuizPage() {
         <>
             <main className={classes.welcome}>
                 <picture>
-                    <source srcSet="/images/illustration1.webp" type="image/webp" />
+                    <source srcSet={`${import.meta.env.BASE_URL}images/illustration1.webp`} type="image/webp" />
                     <img
-                        src="/images/illustration1.png"
+                        src={`${import.meta.env.BASE_URL}images/illustration1.png`}
                         alt="illustration"
                         className={classes.illustration}
                         width={135}

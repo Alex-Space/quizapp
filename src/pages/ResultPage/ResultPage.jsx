@@ -18,9 +18,9 @@ export default function ResultPage() {
             <main className={classes.result}>
                 <Card>
                     <picture>
-                        <source srcSet="/images/illustration2.webp" type="image/webp" />
+                        <source srcSet={`${import.meta.env.BASE_URL}images/illustration2.webp`} type="image/webp" />
                         <img
-                            src="/images/illustration2.png"
+                            src={`${import.meta.env.BASE_URL}images/illustration2.png`}
                             alt="illustration"
                             className={classes.illustration}
                             width={196}
